@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DP-700 Cheatsheet - Microsoft Fabric</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0c1a2a;color:#e1e8f0;min-height:100vh}
+.container{max-width:1000px;margin:0 auto;padding:20px}
+header{text-align:center;padding:30px 0;border-bottom:2px solid #3ddc97}
+header h1{color:#3ddc97;font-size:2em;margin-bottom:8px}
+header p{color:#8899aa;font-size:0.95em}
+.back-link{display:inline-block;margin:15px 0;padding:8px 18px;background:#1d3a5f;color:#e1e8f0;border:1px solid #2a4a6f;border-radius:8px;text-decoration:none;font-size:0.9em;transition:all 0.2s}
+.back-link:hover{background:#2a4a6f;border-color:#3ddc97}
+.nav-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.nav-row a{padding:8px 16px;background:#12283f;border:1px solid #1d3a5f;border-radius:20px;color:#aabbcc;text-decoration:none;font-size:0.85em;transition:all 0.2s}
+.nav-row a:hover{border-color:#3ddc97;color:#3ddc97}
+.section{background:#12283f;border:1px solid #1d3a5f;border-radius:12px;padding:24px;margin:20px 0;scroll-margin-top:20px}
+.section-title{color:#3ddc97;font-size:1.25em;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #1d3a5f}
+table{width:100%;border-collapse:collapse;font-size:0.9em}
+th{background:#1d3a5f;padding:10px 12px;text-align:left;color:#e1e8f0;font-weight:600;border-radius:4px}
+td{padding:9px 12px;border-bottom:1px solid #14243a;vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#16304f}
+td strong{color:#3ddc97;font-weight:600}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.fact-card{background:#16304f;padding:14px;border-radius:8px;border:1px solid #1d3a5f}
+.fact-card .label{font-size:0.75em;color:#8899aa;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.fact-card .value{font-size:1.05em;font-weight:600;color:#3ddc97}
+.pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pillar-card{background:#16304f;border-radius:10px;padding:16px;border-left:4px solid #999}
+.pillar-card .name{font-weight:700;font-size:1em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.pillar-card .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.7em;font-weight:700;color:#fff}
+.pillar-card .points{font-size:0.85em;line-height:1.55;color:#aabbcc}
+.tips-list{display:flex;flex-direction:column;gap:10px}
+.tip{padding:12px 16px;background:#16304f;border-left:4px solid #3ddc97;border-radius:0 8px 8px 0;font-size:0.9em;line-height:1.55}
+.tip .cat{display:inline-block;padding:2px 10px;border-radius:10px;background:#1d3a5f;color:#3ddc97;font-size:0.72em;font-weight:600;margin-right:8px;text-transform:uppercase}
+.color-tag{display:inline-block;padding:3px 10px;border-radius:4px;font-size:0.78em;font-weight:600}
+.storage-table tr td:first-child{font-weight:700;color:#e1e8f0}
+@media(max-width:600px){.container{padding:10px}.section{padding:16px}.facts-grid{grid-template-columns:1fr 1fr}.pillars-grid{grid-template-columns:1fr}table{font-size:0.82em}th,td{padding:6px 8px}.nav-row a{padding:6px 12px;font-size:0.78em}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>DP-700 Fabric Cheatsheet</h1>
+<p>DP-700 Quick Reference, Tips &amp; Tricks</p>
+<a href="index.html" class="back-link">&larr; Back to Mock Exam</a>
+</header>
+
+<div class="nav-row">
+<a href="#exam">Exam Facts</a>
+<a href="#domains">Domains</a>
+<a href="#workloads">Fabric Workloads</a>
+<a href="#roles">Workspace Roles</a>
+<a href="#security">Security Features</a>
+<a href="#items">Item Comparison</a>
+<a href="#ingestion">Ingestion Decision</a>
+<a href="#triggers">Triggers</a>
+<a href="#activities">Pipeline Activities</a>
+<a href="#spark">Spark Pools</a>
+<a href="#delta">Delta Optimization</a>
+<a href="#monitoring">Monitoring Tools</a>
+<a href="#lifecycle">Lifecycle / CI-CD</a>
+<a href="#medallion">Medallion</a>
+<a href="#sql">SQL Patterns</a>
+<a href="#tips">Tips &amp; Tricks</a>
+<a href="flashcards.html" style="border-color:#3ddc97;color:#3ddc97">Flashcards &rarr;</a>
+</div>
+
+<div id="cheatsheet-app"></div>
+
+<footer style="text-align:center;padding:30px 0">
+<a href="index.html" class="back-link">&larr; Back to Mock Exam</a>
+<a href="glossary.html" class="back-link">Service Glossary</a>
+<a href="flashcards.html" class="back-link">Flashcards</a>
+</footer>
+</div>
+<script src="cheatsheet.js"></script>
+<script>
+const app = document.getElementById('cheatsheet-app');
+const C = CHEATSHEET;
+
+let html = `
+<section class="section" id="exam">
+<div class="section-title">Exam Facts</div>
+<div class="facts-grid">
+${C.examFacts.map(f => `<div class="fact-card"><div class="label">${f.label}</div><div class="value">${f.value}</div></div>`).join('')}
+</div>
+</section>
+
+<section class="section" id="domains">
+<div class="section-title">Domain Weighting</div>
+<table>
+<thead><tr><th>Domain</th><th>Weight</th><th>Study Tip</th></tr></thead>
+<tbody>
+${C.domainWeight.map(d => `<tr><td><strong>${d.domain}</strong></td><td>${d.weight}</td><td>${d.tip}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="workloads">
+<div class="section-title">Fabric Workloads (Experiences)</div>
+<table>
+<thead><tr><th>Workload</th><th>What It Covers</th></tr></thead>
+<tbody>
+${C.fabricWorkloads.map(w => `<tr><td><strong>${w.workload}</strong></td><td>${w.use}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="roles">
+<div class="section-title">Workspace Roles &amp; Item Permissions</div>
+<table>
+<thead><tr><th>Role</th><th>Capabilities</th></tr></thead>
+<tbody>
+${C.workspaceRoles.map(r => `<tr><td><strong>${r.role}</strong></td><td>${r.capabilities}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="security">
+<div class="section-title">Security Features &mdash; Which One When?</div>
+<table>
+<thead><tr><th>Feature</th><th>Use When</th><th>How</th></tr></thead>
+<tbody>
+${C.securityFeatures.map(s => `<tr><td><strong>${s.feature}</strong></td><td>${s.useWhen}</td><td>${s.how}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="items">
+<div class="section-title">Storage &amp; Analytics Items Compared</div>
+<table>
+<thead><tr><th>Item</th><th>Format</th><th>Access</th><th>Best For</th></tr></thead>
+<tbody>
+${C.itemComparison.map(i => `<tr><td><strong>${i.item}</strong></td><td>${i.format}</td><td>${i.access}</td><td>${i.bestFor}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="ingestion">
+<div class="section-title">Ingestion &amp; Transformation Decision Guide</div>
+<table>
+<thead><tr><th>Tool</th><th>Use When</th></tr></thead>
+<tbody>
+${C.ingestionDecision.map(i => `<tr><td><strong>${i.tool}</strong></td><td>${i.useWhen}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="triggers">
+<div class="section-title">Pipeline Triggers</div>
+<table>
+<thead><tr><th>Trigger</th><th>Use When</th></tr></thead>
+<tbody>
+${C.triggers.map(t => `<tr><td><strong>${t.trigger}</strong></td><td>${t.useWhen}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="activities">
+<div class="section-title">Key Pipeline Activities</div>
+<table>
+<thead><tr><th>Activity</th><th>Use</th></tr></thead>
+<tbody>
+${C.pipelineActivities.map(a => `<tr><td><strong>${a.activity}</strong></td><td>${a.use}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="spark">
+<div class="section-title">Spark Pools &amp; Environments</div>
+<table>
+<thead><tr><th>Setting</th><th>Why</th><th>Note</th></tr></thead>
+<tbody>
+${C.sparkPoolConfig.map(s => `<tr><td><strong>${s.setting}</strong></td><td>${s.why}</td><td>${s.note}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="delta">
+<div class="section-title">Delta / Lakehouse Optimization Toolkit</div>
+<table>
+<thead><tr><th>Technique</th><th>What It Does</th><th>When To Use</th></tr></thead>
+<tbody>
+${C.deltaOptimization.map(d => `<tr><td><strong>${d.technique}</strong></td><td>${d.whatItDoes}</td><td>${d.whenToUse}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="monitoring">
+<div class="section-title">Monitoring &amp; Alerting &mdash; Which Tool Answers What?</div>
+<table>
+<thead><tr><th>Tool</th><th>Answers</th></tr></thead>
+<tbody>
+${C.monitoringTools.map(m => `<tr><td><strong>${m.tool}</strong></td><td>${m.answers}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="lifecycle">
+<div class="section-title">Lifecycle Management (ALM / CI-CD)</div>
+<table>
+<thead><tr><th>Tool</th><th>Use When</th></tr></thead>
+<tbody>
+${C.lifecycleTools.map(l => `<tr><td><strong>${l.tool}</strong></td><td>${l.useWhen}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="medallion">
+<div class="section-title">Medallion Architecture</div>
+<div class="pillars-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+${C.medallion.map((m, i) => `
+<div class="pillar-card" style="border-left-color:${['#cd7f32','#c0c0c0','#ffd700'][i]}">
+<div class="name"><span class="badge" style="background:${['#cd7f32','#c0c0c0','#b8860b'][i]}">${m.layer}</span></div>
+<div class="points">${m.desc}</div>
+</div>`).join('')}
+</div>
+</section>
+
+<section class="section" id="sql">
+<div class="section-title">Warehouse T-SQL Patterns</div>
+<table>
+<thead><tr><th>Pattern</th><th>Use</th></tr></thead>
+<tbody>
+${C.sqlPatterns.map(s => `<tr><td><strong>${s.pattern}</strong></td><td>${s.use}</td></tr>`).join('')}
+</tbody>
+</table>
+</section>
+
+<section class="section" id="tips">
+<div class="section-title">Tips &amp; Tricks (${C.tips.length})</div>
+<div class="tips-list">
+${C.tips.map(t => `<div class="tip"><span class="cat">${t.category}</span>${t.tip}</div>`).join('')}
+</div>
+</section>
+`;
+
+app.innerHTML = html;
+</script>
+</body>
+</html>
