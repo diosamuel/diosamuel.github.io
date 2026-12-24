@@ -40,6 +40,13 @@ td strong{color:#ff9900;font-weight:600}
 .storage-table tr td:first-child{font-weight:700;color:#e1e8f0}
 @media(max-width:600px){.container{padding:10px}.section{padding:16px}.facts-grid{grid-template-columns:1fr 1fr}.pillars-grid{grid-template-columns:1fr}table{font-size:0.82em}th,td{padding:6px 8px}.nav-row a{padding:6px 12px;font-size:0.78em}}
 </style>
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mock Exams">
 </head>
 <body>
 <div class="container">
@@ -308,5 +315,6 @@ ${C.tips.map(t => `<div class="tip"><span class="cat">${t.category}</span>${t.ti
 
 app.innerHTML = html;
 </script>
+<script src="../pwa.js"></script>
 </body>
 </html>
