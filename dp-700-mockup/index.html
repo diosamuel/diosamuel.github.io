@@ -154,7 +154,7 @@ header p{color:#8899aa;font-size:0.95em}
 <script src="questions.js"></script>
 <script>
 const EXAM_SECONDS = 100 * 60; // 100-minute exam
-let state={started:false,current:0,answers:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+let state={started:false,current:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
 const app=document.getElementById('app');
 const domainNames={1:"Implement & Manage Analytics",2:"Ingest & Transform Data",3:"Monitor & Optimize"};
 const domainClasses={1:"domain-1",2:"domain-2",3:"domain-3"};
@@ -168,6 +168,7 @@ function saveState(){
       started:state.started,
       current:state.current,
       answers:state.answers,
+      revealed:state.revealed,
       seconds:state.seconds,
       submitted:state.submitted,
       showReview:state.showReview
@@ -234,7 +235,7 @@ function cancelExam(){
 if(!confirm('Cancel the exam and return to the home screen? Your progress is saved and will resume when you come back.'))return;
 clearInterval(state.timer);
 saveState();
-state={started:false,current:0,answers:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+state={started:false,current:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
 renderStart();
 }
 
@@ -243,6 +244,7 @@ const saved=loadState();
 if(saved&&saved.started&&!saved.submitted){
 state.current=saved.current;
 state.answers=saved.answers;
+state.revealed=saved.revealed||{};
 state.seconds=saved.seconds;
 }else{
 state.seconds=EXAM_SECONDS;
@@ -273,6 +275,7 @@ const q=QUESTIONS[state.current];
 const answered=state.answers[state.current]!==undefined;
 const multi=isMulti(q);
 const userAns=state.answers[state.current]||[];
+const revealed=!!state.revealed[state.current];
 let optionsHtml=q.options.map((opt,i)=>{
 let cls='option';
 if(answered&&state.submitted){
@@ -280,12 +283,15 @@ cls+=' disabled';
 if(q.answer.includes(i))cls+=' correct';
 else if(userAns.includes(i))cls+=' wrong';
 }else if(userAns.includes(i)){cls+=' selected'}
+if(!state.submitted&&revealed&&q.answer.includes(i))cls+=' correct';
 return`<li class="${cls}" onclick="selectOption(${i})"><span class="option-letter">${letters[i]}</span><span class="option-text">${opt}</span></li>`;
 }).join('');
 let explHtml='';
 if(answered&&state.submitted){
 const isCorrect=arraysEqual(userAns.slice().sort(),q.answer.slice().sort());
 explHtml=`<div class="explanation visible"><span class="label ${isCorrect?'correct-label':'wrong-label'}">${isCorrect?'CORRECT':'INCORRECT'}</span>${q.explanation}</div>`;
+}else if(revealed){
+explHtml=`<div class="explanation visible"><span class="label correct-label">ANSWER</span>${q.explanation}</div>`;
 }
 const answeredCount=Object.keys(state.answers).length;
 const pct=(answeredCount/QUESTIONS.length*100).toFixed(0);
@@ -319,6 +325,7 @@ ${explHtml}
 <button class="btn btn-secondary" onclick="prevQ()" ${state.current===0?'disabled':''}>Previous</button>
 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
 ${!state.submitted?`<button class="btn btn-secondary" onclick="cancelExam()">Cancel Exam</button>`:''}
+${!state.submitted?`<button class="btn btn-secondary" onclick="toggleAnswer()">${revealed?'Hide Answer':'Show Answer'}</button>`:''}
 ${!state.submitted&&answered?`<button class="btn btn-primary" onclick="submitExam()">Submit Exam</button>`:''}
 ${state.submitted?`<button class="btn btn-secondary" onclick="toggleReview()">${state.showReview?'Hide':'Show'} Review</button>`:''}
 </div>
@@ -326,6 +333,14 @@ ${state.submitted?`<button class="btn btn-secondary" onclick="toggleReview()">${
 </div>`;
 updateTimer();
 saveState();
+}
+
+function toggleAnswer(){
+if(state.submitted)return;
+if(state.revealed[state.current])delete state.revealed[state.current];
+else state.revealed[state.current]=true;
+saveState();
+renderQuestion();
 }
 
 function selectOption(i){
@@ -400,7 +415,7 @@ else renderResults();
 }
 
 function retakeExam(){
-state={started:false,current:0,answers:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+state={started:false,current:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
 clearState();
 renderStart();
 }
@@ -413,6 +428,7 @@ const saved=loadState();
 if(!saved||!saved.started)return;
 state.current=saved.current;
 state.answers=saved.answers;
+state.revealed=saved.revealed||{};
 state.seconds=saved.seconds;
 state.submitted=saved.submitted;
 state.started=true;
