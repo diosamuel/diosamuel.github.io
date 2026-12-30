@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1726">
+<title>CertyIQ DP-700 — Interactive Exam Questions</title>
+<meta name="description" content="Interactive DP-700 Microsoft Fabric Data Engineer practice questions with exhibits, answers, and explanations taken from the CertyIQ DP-700 PDF.">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#q1" aria-label="CertyIQ DP-700 interactive questions">
+      <span class="brand-mark">DP</span>
+      <span>
+        <h1>CertyIQ DP-700 Interactive</h1>
+        <p>Microsoft Fabric Data Engineer · questions &amp; answers from the PDF</p>
+      </span>
+    </a>
+    <div class="top-stats">
+      <span class="pill">Answered <strong id="statAnswered">0/73</strong></span>
+      <span class="pill good">Correct <strong id="statCorrect">0</strong></span>
+      <span class="pill accent">Score <strong id="statScore">—</strong></span>
+      <button class="icon-btn" id="resetBtn" type="button" title="Clear saved progress">Reset</button>
+    </div>
+  </div>
+  <div class="overall-progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+</header>
+
+<main class="layout">
+  <aside>
+    <details class="nav-card" id="navCard" open>
+      <summary>
+        <span>Question navigator</span>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="legend">
+        <span><i class="dot correct"></i>Correct</span>
+        <span><i class="dot wrong"></i>Incorrect</span>
+        <span><i class="dot revealed"></i>Revealed</span>
+        <span><i class="dot current"></i>Current</span>
+      </div>
+      <div class="question-nav" id="questionNav" aria-label="Jump to question"></div>
+      <p class="nav-tip">Questions, images, answers and explanations are extracted from the source DP-700 PDF. Use ← and → to move between questions.</p>
+    </details>
+  </aside>
+
+  <section class="content" id="content" aria-live="polite">
+    <div class="empty-state">Loading questions…</div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image preview">✕</button>
+  <img id="lightboxImg" alt="">
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
