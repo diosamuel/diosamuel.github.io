@@ -154,7 +154,7 @@ header p{color:#8899aa;font-size:0.95em}
 <script src="questions.js"></script>
 <script>
 const EXAM_SECONDS = 100 * 60; // 100-minute exam
-let state={started:false,current:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+let state={started:false,current:0,order:[],answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
 const app=document.getElementById('app');
 const domainNames={1:"Implement & Manage Analytics",2:"Ingest & Transform Data",3:"Monitor & Optimize"};
 const domainClasses={1:"domain-1",2:"domain-2",3:"domain-3"};
@@ -167,6 +167,7 @@ function saveState(){
       version:1,
       started:state.started,
       current:state.current,
+      order:state.order,
       answers:state.answers,
       revealed:state.revealed,
       seconds:state.seconds,
@@ -187,13 +188,17 @@ function loadState(){
     const s=JSON.parse(raw);
     if(!s||s.version!==1||typeof s.current!=='number'||s.current<0||s.current>=QUESTIONS.length)return null;
     if(!s.answers||typeof s.answers!=='object')return null;
+    // validate question order (older saves have no order, so use the original order)
+    if(!Array.isArray(s.order)||s.order.length!==QUESTIONS.length||new Set(s.order).size!==QUESTIONS.length||s.order.some(qi=>!(qi>=0&&qi<QUESTIONS.length))){
+      s.order=QUESTIONS.map((_,i)=>i);
+    }
     // validate every saved answer index
     for(const k of Object.keys(s.answers)){
       const qi=Number(k);
       if(!(qi>=0&&qi<QUESTIONS.length))return null;
       const ans=s.answers[k];
       if(!Array.isArray(ans))return null;
-      for(const a of ans)if(!(a>=0&&a<QUESTIONS[qi].options.length))return null;
+      for(const a of ans)if(!(a>=0&&a<QUESTIONS[s.order[qi]].options.length))return null;
     }
     if(typeof s.seconds!=='number'||s.seconds<0||s.seconds>EXAM_SECONDS)return null;
     return s;
@@ -235,18 +240,32 @@ function cancelExam(){
 if(!confirm('Cancel the exam and return to the home screen? Your progress is saved and will resume when you come back.'))return;
 clearInterval(state.timer);
 saveState();
-state={started:false,current:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+state={started:false,current:0,order:[],answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
 renderStart();
+}
+
+function shuffleQuestions(){
+const order=QUESTIONS.map((_,i)=>i);
+for(let i=order.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[order[i],order[j]]=[order[j],order[i]];
+}
+return order;
 }
 
 function startExam(){
 const saved=loadState();
 if(saved&&saved.started&&!saved.submitted){
 state.current=saved.current;
+state.order=saved.order;
 state.answers=saved.answers;
 state.revealed=saved.revealed||{};
 state.seconds=saved.seconds;
 }else{
+state.current=0;
+state.order=shuffleQuestions();
+state.answers={};
+state.revealed={};
 state.seconds=EXAM_SECONDS;
 }
 state.started=true;
@@ -271,7 +290,7 @@ if(state.seconds%30===0)saveState();
 function isMulti(q){return q.type==='multiple'}
 
 function renderQuestion(){
-const q=QUESTIONS[state.current];
+const q=QUESTIONS[state.order[state.current]];
 const answered=state.answers[state.current]!==undefined;
 const multi=isMulti(q);
 const userAns=state.answers[state.current]||[];
@@ -294,19 +313,19 @@ explHtml=`<div class="explanation visible"><span class="label ${isCorrect?'corre
 explHtml=`<div class="explanation visible"><span class="label correct-label">ANSWER</span>${q.explanation}</div>`;
 }
 const answeredCount=Object.keys(state.answers).length;
-const pct=(answeredCount/QUESTIONS.length*100).toFixed(0);
-let navDots=QUESTIONS.map((_,i)=>{
+const pct=(answeredCount/state.order.length*100).toFixed(0);
+let navDots=state.order.map((qi,i)=>{
 let cls='';
 if(i===state.current)cls='current';
 else if(state.submitted&&state.answers[i]!==undefined){
-const c=arraysEqual((state.answers[i]||[]).slice().sort(),QUESTIONS[i].answer.slice().sort());
+const c=arraysEqual((state.answers[i]||[]).slice().sort(),QUESTIONS[qi].answer.slice().sort());
 cls=c?'correct-nav':'wrong-nav';
 }else if(state.answers[i]!==undefined)cls='answered';
 return`<button class="${cls}" onclick="goTo(${i})">${i+1}</button>`;
 }).join('');
 app.innerHTML=`
 <div class="stats-bar">
-<div class="stat">Question <span>${state.current+1}</span> of <span>${QUESTIONS.length}</span></div>
+<div class="stat">Question <span>${state.current+1}</span> of <span>${state.order.length}</span></div>
 <div class="stat">Answered: <span>${answeredCount}</span></div>
 <div class="stat">Domain <span>${q.domain}</span></div>
 <div class="timer" id="timer">00:00</div>
@@ -329,7 +348,7 @@ ${!state.submitted?`<button class="btn btn-secondary" onclick="toggleAnswer()">$
 ${!state.submitted&&answered?`<button class="btn btn-primary" onclick="submitExam()">Submit Exam</button>`:''}
 ${state.submitted?`<button class="btn btn-secondary" onclick="toggleReview()">${state.showReview?'Hide':'Show'} Review</button>`:''}
 </div>
-<button class="btn btn-secondary" onclick="nextQ()" ${state.current===QUESTIONS.length-1?'disabled':''}>Next</button>
+<button class="btn btn-secondary" onclick="nextQ()" ${state.current===state.order.length-1?'disabled':''}>Next</button>
 </div>`;
 updateTimer();
 saveState();
@@ -345,7 +364,7 @@ renderQuestion();
 
 function selectOption(i){
 if(state.submitted)return;
-const q=QUESTIONS[state.current];
+const q=QUESTIONS[state.order[state.current]];
 const multi=isMulti(q);
 let current=state.answers[state.current]||[];
 if(multi){
@@ -358,7 +377,7 @@ state.answers[state.current]=current;
 renderQuestion();
 }
 
-function nextQ(){if(state.current<QUESTIONS.length-1){state.current++;renderQuestion()}}
+function nextQ(){if(state.current<state.order.length-1){state.current++;renderQuestion()}}
 function prevQ(){if(state.current>0){state.current--;renderQuestion()}}
 function goTo(i){state.current=i;renderQuestion()}
 
@@ -374,7 +393,8 @@ function arraysEqual(a,b){if(a.length!==b.length)return false;for(let i=0;i<a.le
 
 function renderResults(){
 let correct=0;const domainStats={1:{c:0,t:0},2:{c:0,t:0},3:{c:0,t:0}};
-QUESTIONS.forEach((q,i)=>{
+state.order.forEach((qi,i)=>{
+const q=QUESTIONS[qi];
 domainStats[q.domain].t++;
 const userAns=(state.answers[i]||[]).slice().sort();
 const correctAns=q.answer.slice().sort();
@@ -415,7 +435,7 @@ else renderResults();
 }
 
 function retakeExam(){
-state={started:false,current:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+state={started:false,current:0,order:[],answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
 clearState();
 renderStart();
 }
@@ -427,6 +447,7 @@ renderStart();
 const saved=loadState();
 if(!saved||!saved.started)return;
 state.current=saved.current;
+state.order=saved.order;
 state.answers=saved.answers;
 state.revealed=saved.revealed||{};
 state.seconds=saved.seconds;
