@@ -91,6 +91,33 @@ button { font: inherit; }
 .overall-progress { height: 3px; background: var(--line); width: 100%; }
 .overall-progress .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--blue)); transition: width 0.3s ease; }
 
+.filter-bar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(18, 40, 63, 0.55);
+}
+.filter-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-btn {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.filter-btn:hover { border-color: var(--green); color: var(--text); }
+.filter-btn.active { background: var(--green-dark); border-color: var(--green); color: var(--green); }
+
 .layout {
   max-width: 1180px;
   margin: 0 auto;
@@ -194,6 +221,7 @@ button { font: inherit; }
 .badge.dragdrop { background: var(--amber-dark); color: var(--amber); }
 .badge.case { background: #14313a; color: #6fd6e8; }
 .badge.source { background: #101f31; color: var(--muted); text-transform: none; font-weight: 600; }
+.badge.category { background: #102b45; color: #9dc7ee; text-transform: none; font-weight: 700; }
 
 .prompt-wrap { position: relative; }
 .prompt {

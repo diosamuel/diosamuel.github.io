@@ -4,6 +4,13 @@
   const QUESTIONS = window.DP700_QUESTIONS || (typeof DP700_QUESTIONS !== 'undefined' ? DP700_QUESTIONS : []);
   const STORAGE_KEY = 'certyiq-dp-700-progress-v1';
   const LETTERS = 'ABCDEFGHIJ';
+  const CATEGORIES = {
+    1: 'Data Ingestion & Orchestration',
+    2: 'Lakehouse & Delta Lake',
+    3: 'Spark & Data Transformation',
+    4: 'Real-Time Intelligence',
+    5: 'Security, Monitoring & Optimization'
+  };
 
   const $ = (sel, root) => (root || document).querySelector(sel);
 
@@ -12,8 +19,11 @@
   const content = $('#content');
   const lightbox = $('#lightbox');
   const lightboxImg = $('#lightboxImg');
+  const categoryFilter = $('#categoryFilter');
 
   let answers = loadAnswers();     // id -> { selected: number[], submitted: boolean, revealed: boolean }
+  let activeCategory = 0;
+  let visibleQuestions = QUESTIONS;
   let drafts = new Map();          // id -> Set<number> for multi-select before submit
   let expandedPrompts = new Set();
   let currentIndex = 0;
@@ -76,7 +86,7 @@
     const m = /^#q(\d+)$/.exec(location.hash || '');
     if (!m) return 0;
     const n = Number(m[1]);
-    const idx = QUESTIONS.findIndex((q) => q.id === n);
+    const idx = visibleQuestions.findIndex((q) => q.id === n);
     return idx >= 0 ? idx : 0;
   }
 
@@ -93,13 +103,37 @@
     renderQuestion();
   }
 
+  function renderFilter() {
+    const counts = {};
+    QUESTIONS.forEach((q) => { counts[q.category] = (counts[q.category] || 0) + 1; });
+    const buttons = [
+      `<button type="button" class="filter-btn ${activeCategory === 0 ? 'active' : ''}" data-category="0">All (${QUESTIONS.length})</button>`,
+      ...Object.keys(CATEGORIES).map((c) => {
+        const n = Number(c);
+        return `<button type="button" class="filter-btn ${activeCategory === n ? 'active' : ''}" data-category="${n}" title="Priority ${n}: ${esc(CATEGORIES[n])}">P${n} · ${esc(CATEGORIES[n])} (${counts[n] || 0})</button>`;
+      })
+    ].join('');
+    categoryFilter.innerHTML = buttons;
+  }
+
+  function applyCategory(category) {
+    activeCategory = Number(category) || 0;
+    visibleQuestions = activeCategory ? QUESTIONS.filter((q) => q.category === activeCategory) : QUESTIONS;
+    renderFilter();
+    if (!visibleQuestions.length) {
+      content.innerHTML = '<div class="empty-state">No questions in this category.</div>';
+      return;
+    }
+    goTo(0);
+  }
+
   function renderStats() {
-    const total = QUESTIONS.length;
+    const total = visibleQuestions.length;
     let answered = 0;
     let correct = 0;
     let graded = 0;
 
-    QUESTIONS.forEach((q) => {
+    visibleQuestions.forEach((q) => {
       const rec = recordOf(q);
       if (!rec) return;
       if (rec.revealed) {
@@ -122,7 +156,7 @@
   }
 
   function renderNav() {
-    questionNav.innerHTML = QUESTIONS.map((q, idx) => {
+    questionNav.innerHTML = visibleQuestions.map((q, idx) => {
       const status = statusOf(q);
       const cls = [
         'nav-item',
@@ -142,7 +176,7 @@
   }
 
   function renderQuestion() {
-    const q = QUESTIONS[currentIndex];
+    const q = visibleQuestions[currentIndex];
     if (!q) {
       content.innerHTML = '<div class="empty-state">No questions found.</div>';
       return;
@@ -166,6 +200,7 @@
 
     const badges = [
       `<span class="badge ${esc(q.type)}">${esc(typeLabel)}</span>`,
+      q.category ? `<span class="badge category" title="Priority ${q.category}">P${q.category} · ${esc(CATEGORIES[q.category] || 'General')}</span>` : '',
       ...(q.tags || []).filter((t) => t === 'Case Study').map((t) => `<span class="badge case">${esc(t)}</span>`),
       q.sourcePages && q.sourcePages.length
         ? `<span class="badge source">PDF p.${esc(q.sourcePages[0])}${q.sourcePages.length > 1 ? '–' + q.sourcePages[q.sourcePages.length - 1] : ''}</span>`
@@ -302,12 +337,12 @@
     }
 
     const prevDisabled = currentIndex === 0 ? ' disabled' : '';
-    const nextDisabled = currentIndex === QUESTIONS.length - 1 ? ' disabled' : '';
+    const nextDisabled = currentIndex === visibleQuestions.length - 1 ? ' disabled' : '';
 
     content.innerHTML = `
       <article class="question-card" data-qid="${q.id}">
         <div class="q-head">
-          <div class="q-number">Question ${q.id} <span style="color:var(--muted);font-weight:600">of ${QUESTIONS.length}</span></div>
+          <div class="q-number">Question ${q.id} <span style="color:var(--muted);font-weight:600">of ${visibleQuestions.length}</span></div>
           <div class="badges">${badges}</div>
         </div>
 
@@ -348,10 +383,10 @@
   // ---------- Interaction ----------
 
   function goTo(index, pushHash) {
-    const next = Math.max(0, Math.min(QUESTIONS.length - 1, index));
+    const next = Math.max(0, Math.min(visibleQuestions.length - 1, index));
     currentIndex = next;
     scrollOnRender = true;
-    const q = QUESTIONS[currentIndex];
+    const q = visibleQuestions[currentIndex];
     if (pushHash !== false) {
       try { history.replaceState(null, '', '#q' + q.id); } catch (_) { location.hash = '#q' + q.id; }
     }
@@ -381,7 +416,7 @@
   }
 
   function submitMulti() {
-    const q = QUESTIONS[currentIndex];
+    const q = visibleQuestions[currentIndex];
     if (!q || !q.options) return;
     const draft = getDraft(q);
     if (!draft.size) return;
@@ -391,7 +426,7 @@
   }
 
   function revealCurrent() {
-    const q = QUESTIONS[currentIndex];
+    const q = visibleQuestions[currentIndex];
     if (!q) return;
     answers[q.id] = { selected: [], submitted: false, revealed: true };
     saveAnswers();
@@ -399,7 +434,7 @@
   }
 
   function clearOne() {
-    const q = QUESTIONS[currentIndex];
+    const q = visibleQuestions[currentIndex];
     if (!q) return;
     delete answers[q.id];
     drafts.delete(q.id);
@@ -417,6 +452,12 @@
   }
 
   // Event delegation
+  categoryFilter.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-category]');
+    if (!btn) return;
+    applyCategory(btn.dataset.category);
+  });
+
   questionNav.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-index]');
     if (!btn) return;
@@ -441,7 +482,7 @@
 
     const optionBtn = e.target.closest('[data-option]');
     if (optionBtn) {
-      const q = QUESTIONS[currentIndex];
+      const q = visibleQuestions[currentIndex];
       if (q) selectOption(q, Number(optionBtn.dataset.option));
       return;
     }
@@ -505,6 +546,7 @@
   }
 
   if (window.innerWidth <= 900 && navCard) navCard.open = false;
+  renderFilter();
   currentIndex = qIndexFromHash();
   renderAll();
 })();

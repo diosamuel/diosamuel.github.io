@@ -14,6 +14,7 @@ const QUESTIONS = [
   {
     id: 1,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You have a Fabric workspace named Workspace1 that contains a lakehouse named Lakehouse1 and a user named User1. User1 was removed from Workspace1 and now requires read-only access to the data in Lakehouse1. The solution must follow the principle of least privilege. What should you do?",
     options: [
@@ -28,6 +29,7 @@ const QUESTIONS = [
   {
     id: 2,
     domain: 1,
+    category: 5,
     type: "multiple",
     question: "Which two Fabric workspace roles allow users to publish notebooks and edit lakehouse data? (Select TWO)",
     options: [
@@ -43,6 +45,7 @@ const QUESTIONS = [
   {
     id: 3,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Your company wants to use Microsoft Fabric to build lakehouses and data warehouses. You need to purchase the capacity that supports all Fabric workloads. What should you buy?",
     options: [
@@ -57,6 +60,7 @@ const QUESTIONS = [
   {
     id: 4,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Your organization has hundreds of Fabric workspaces spread across business units such as Finance, Sales, and Manufacturing. You need to group the workspaces by business area so domain owners can manage related workspaces centrally. What should you use?",
     options: [
@@ -71,6 +75,7 @@ const QUESTIONS = [
   {
     id: 5,
     domain: 1,
+    category: 2,
     type: "multiple",
     question: "Which two statements describe OneLake? (Select TWO)",
     options: [
@@ -86,6 +91,7 @@ const QUESTIONS = [
   {
     id: 6,
     domain: 1,
+    category: 2,
     type: "single",
     question: "Your data scientists keep an extensive dataset in Azure Data Lake Storage Gen2. Analysts in Fabric need to query that data without duplicating or copying it. What should you use?",
     options: [
@@ -100,6 +106,7 @@ const QUESTIONS = [
   {
     id: 7,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You have a Fabric workspace named Workspace1 that contains a notebook named Notebook1. You need to implement version control for Notebook1 and ensure you can revert it to any previous state. What should you do?",
     options: [
@@ -114,6 +121,7 @@ const QUESTIONS = [
   {
     id: 8,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You have a Fabric workspace named Sales-Dev connected to an Azure DevOps Git repository. A recent notebook change breaks an orchestration process, and a working version exists in the Git commit history. You need to restore the workspace items to a previous committed version. What should you do?",
     options: [
@@ -128,6 +136,7 @@ const QUESTIONS = [
   {
     id: 9,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You plan to set up deployment pipelines for transitions between development, testing, and production environments. You need to ensure only verified changes are promoted to production. What should you do?",
     options: [
@@ -142,6 +151,7 @@ const QUESTIONS = [
   {
     id: 10,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You have a Fabric workspace named Workspace1 that contains two datasets named datasetA and datasetB. You create a deployment pipeline named pipeline1 with a development stage and a test stage. You assign Workspace1 to the development stage and assign a new empty workspace named Workspace2 to the test stage. What will occur when Workspace2 is assigned to the test stage?",
     options: [
@@ -156,6 +166,7 @@ const QUESTIONS = [
   {
     id: 11,
     domain: 1,
+    category: 5,
     type: "single",
     question: "In a Fabric deployment pipeline, your lakehouse SQL endpoint connection string must point to a different lakehouse in the production stage than in development. What should you configure?",
     options: [
@@ -170,6 +181,7 @@ const QUESTIONS = [
   {
     id: 12,
     domain: 1,
+    category: 2,
     type: "single",
     question: "You have a data warehouse named DB1. You need to use a database project to deploy schema changes to DB1. What should you do?",
     options: [
@@ -184,6 +196,7 @@ const QUESTIONS = [
   {
     id: 13,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Your data warehouse contains a Patients table. You need to ensure only authorized medical personnel can access the MedicalHistory column. What should you use?",
     options: [
@@ -198,6 +211,7 @@ const QUESTIONS = [
   {
     id: 14,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You have a table named CustomerInfo with columns CustomerID, Name, Address, and CreditCardNumber. Your governance policy requires that CreditCardNumber shows all but the last 4 characters masked. What should you do?",
     options: [
@@ -212,6 +226,7 @@ const QUESTIONS = [
   {
     id: 15,
     domain: 1,
+    category: 5,
     type: "multiple",
     question: "The security team is concerned about unauthorized access to sensitive customer information in your data warehouse. You need to ensure sensitive data is protected and accessible only to authorized users. Which three actions should you perform? (Select THREE)",
     options: [
@@ -227,6 +242,7 @@ const QUESTIONS = [
   {
     id: 16,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Sales representatives must only see rows in the dbo.FactSales table that belong to their own sales region. What should you use?",
     options: [
@@ -241,6 +257,7 @@ const QUESTIONS = [
   {
     id: 17,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You have a Fabric workspace named Sales-Prod that contains a data warehouse named SalesDW. You grant a Microsoft Entra group named Sales Analysts the Read permission on SalesDW, but users cannot run SELECT queries, and you need to limit them to only the table dbo.FactSales without granting access to all workspace items. What should you do?",
     options: [
@@ -255,6 +272,7 @@ const QUESTIONS = [
   {
     id: 18,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Your compliance team requires all reports containing financial data to be tagged so that exported files remain encrypted and access is restricted, wherever the data travels. What should you apply?",
     options: [
@@ -269,6 +287,7 @@ const QUESTIONS = [
   {
     id: 19,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Which workspace role should you assign to a user who must manage workspace access, assign the workspace to a capacity, and manage all content?",
     options: [
@@ -283,6 +302,7 @@ const QUESTIONS = [
   {
     id: 20,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You must grant a colleague access to a single Power BI report in a workspace without giving them access to any other items or the workspace itself. What should you do?",
     options: [
@@ -297,6 +317,7 @@ const QUESTIONS = [
   {
     id: 21,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Your team is developing a notebook-based ETL solution. Developers must be able to work on notebook changes in isolation and only merge tested changes into the main branch. What should you do?",
     options: [
@@ -311,6 +332,7 @@ const QUESTIONS = [
   {
     id: 22,
     domain: 1,
+    category: 2,
     type: "single",
     question: "Your data analysts run interactive queries over raw files loaded into a lakehouse. You need a SQL experience that provides schema-on-read querying over the lakehouse's Delta tables. What should you use?",
     options: [
@@ -325,6 +347,7 @@ const QUESTIONS = [
   {
     id: 23,
     domain: 1,
+    category: 2,
     type: "single",
     question: "You must prevent shortcut data from leaving your organization's tenant boundary while still allowing analysts to reference partner data hosted in another tenant's ADLS Gen2. Governance requires approval tracking for these connections. Which Fabric feature manages this?",
     options: [
@@ -339,6 +362,7 @@ const QUESTIONS = [
   {
     id: 24,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Your Fabric workloads must access an Azure Storage account that blocks public network access. You need connectivity that keeps traffic on the Microsoft backbone with a private endpoint managed by Fabric. What should you use?",
     options: [
@@ -353,6 +377,7 @@ const QUESTIONS = [
   {
     id: 25,
     domain: 1,
+    category: 2,
     type: "single",
     question: "Which statement correctly describes the difference between a Fabric lakehouse and a Fabric warehouse?",
     options: [
@@ -367,6 +392,7 @@ const QUESTIONS = [
   {
     id: 26,
     domain: 1,
+    category: 5,
     type: "multiple",
     question: "Which two statements about Fabric workspace roles are true? (Select TWO)",
     options: [
@@ -382,6 +408,7 @@ const QUESTIONS = [
   {
     id: 27,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Your organization must ensure that all new Fabric items automatically inherit the sensitivity label of the workspace so downstream exports stay classified. Which capability should you use?",
     options: [
@@ -396,6 +423,7 @@ const QUESTIONS = [
   {
     id: 28,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You need a way to tell report consumers that a semantic model has been validated by a central authority, distinct from models only promoted by their creators. What should you configure?",
     options: [
@@ -410,6 +438,7 @@ const QUESTIONS = [
   {
     id: 29,
     domain: 1,
+    category: 5,
     type: "single",
     question: "A Fabric Git-connected workspace stores its items in the repository. Where does Git integration place each item's definition by default?",
     options: [
@@ -424,6 +453,7 @@ const QUESTIONS = [
   {
     id: 30,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Your organization wants development, test, and production environments on separate capacities so production workloads are never throttled by dev experiments. How should you organize the environments?",
     options: [
@@ -438,6 +468,7 @@ const QUESTIONS = [
   {
     id: 31,
     domain: 1,
+    category: 2,
     type: "single",
     question: "You need to implement a medallion architecture in a single lakehouse by separating raw, validated, and curated data. What should you do?",
     options: [
@@ -452,6 +483,7 @@ const QUESTIONS = [
   {
     id: 32,
     domain: 1,
+    category: 5,
     type: "single",
     question: "Tenant users are creating lakehouses in My workspaces, which complicates governance. You need to ensure new analytics items are created only in approved workspaces. Which admin approach should you use?",
     options: [
@@ -466,6 +498,7 @@ const QUESTIONS = [
   {
     id: 33,
     domain: 1,
+    category: 5,
     type: "single",
     question: "You need to roll back a schema change to your warehouse after a failed deployment, and you manage warehouse schema in source control. What is the recommended practice?",
     options: [
@@ -480,6 +513,7 @@ const QUESTIONS = [
   {
     id: 34,
     domain: 2,
+    category: 1,
     type: "single",
     question: "A nightly process must copy raw files to a lakehouse bronze layer, run a Dataflow Gen2 to apply column mappings, and run an Apache Spark transformation to create curated tables. The process must run daily at 01:00, and each step must start only after the previous step succeeds. What should you use?",
     options: [
@@ -494,6 +528,7 @@ const QUESTIONS = [
   {
     id: 35,
     domain: 2,
+    category: 1,
     type: "single",
     question: "You have a pipeline in a Fabric workspace. You need to configure the pipeline to run automatically once per day. Which type of trigger should you use?",
     options: [
@@ -508,6 +543,7 @@ const QUESTIONS = [
   {
     id: 36,
     domain: 2,
+    category: 1,
     type: "single",
     question: "You have a Data Factory pipeline named IngestSales that must run when a CSV file is created under /sales/daily/ in an Azure Blob Storage container named landing. The pipeline must use the arriving file name during execution. What should you do?",
     options: [
@@ -522,6 +558,7 @@ const QUESTIONS = [
   {
     id: 37,
     domain: 2,
+    category: 1,
     type: "single",
     question: "You need a pipeline to process files that arrive in fixed, non-overlapping hourly intervals, with reliable catch-up runs for any missed window. Which trigger should you use?",
     options: [
@@ -536,6 +573,7 @@ const QUESTIONS = [
   {
     id: 38,
     domain: 2,
+    category: 1,
     type: "single",
     question: "A message arrives on an Azure Service Bus topic whenever a new batch is ready in a partner system. You need the pipeline to run when that message appears. Which trigger should you use?",
     options: [
@@ -550,6 +588,7 @@ const QUESTIONS = [
   {
     id: 39,
     domain: 2,
+    category: 1,
     type: "single",
     question: "You have a pipeline that runs three notebook activities in sequence: ingest_bronze, transform_silver, and load_gold. Each notebook uses a widget named process_date. Operators must run the pipeline for different dates without modifying notebook code. You need to pass the same process_date value to all three notebook activities at runtime. What should you do?",
     options: [
@@ -564,6 +603,7 @@ const QUESTIONS = [
   {
     id: 40,
     domain: 2,
+    category: 1,
     type: "single",
     question: "You need to move 200 GB of CSV files from ADLS Gen2 to a lakehouse as quickly as possible with minimal configuration effort. Which approach should you use?",
     options: [
@@ -578,6 +618,7 @@ const QUESTIONS = [
   {
     id: 41,
     domain: 2,
+    category: 1,
     type: "single",
     question: "Business analysts with no coding experience need to build reusable, low-code transformations from multiple SaaS sources into a lakehouse. Which Fabric item should they use?",
     options: [
@@ -592,6 +633,7 @@ const QUESTIONS = [
   {
     id: 42,
     domain: 2,
+    category: 1,
     type: "multiple",
     question: "A Dataflow Gen2 can ingest and land transformed data to which two destinations? (Select TWO)",
     options: [
@@ -607,6 +649,7 @@ const QUESTIONS = [
   {
     id: 43,
     domain: 2,
+    category: 5,
     type: "single",
     question: "You have a Dataflow Gen2 that uses an on-premises data gateway. A refresh fails after running for approximately one hour. What should you do first to troubleshoot?",
     options: [
@@ -621,6 +664,7 @@ const QUESTIONS = [
   {
     id: 44,
     domain: 2,
+    category: 5,
     type: "single",
     question: "A Dataflow Gen2 over 50 million rows performs slowly during refresh. You need to speed up transformation and staging without rewriting the queries. What should you do?",
     options: [
@@ -635,6 +679,7 @@ const QUESTIONS = [
   {
     id: 45,
     domain: 2,
+    category: 1,
     type: "single",
     question: "A pipeline failed because a Lookup activity found no data source. You need the pipeline to fail gracefully with a clear error message when this occurs in the future. What should you do?",
     options: [
@@ -649,6 +694,7 @@ const QUESTIONS = [
   {
     id: 46,
     domain: 2,
+    category: 2,
     type: "single",
     question: "You are designing a lakehouse for a large enterprise. Raw data lands first, is validated and deduplicated, and finally is modeled for reporting. You need to organize data into progressive quality layers. Which architecture should you adopt?",
     options: [
@@ -663,6 +709,7 @@ const QUESTIONS = [
   {
     id: 47,
     domain: 2,
+    category: 1,
     type: "single",
     question: "Your team must ingest 30 CSV files from an FTP server, apply deduplication, and load a warehouse. The logic must be orchestrated so a failure in any file stops the process. Analysts will maintain the transformation logic visually. What should you use?",
     options: [
@@ -677,6 +724,7 @@ const QUESTIONS = [
   {
     id: 48,
     domain: 2,
+    category: 4,
     type: "single",
     question: "IoT devices emit telemetry events continuously. You need to capture and route these events in near real time to both a KQL database and a lakehouse. What should you use?",
     options: [
@@ -691,6 +739,7 @@ const QUESTIONS = [
   {
     id: 49,
     domain: 2,
+    category: 4,
     type: "single",
     question: "Security analysts need to query recently streamed network logs using Kusto Query Language. Which Fabric item should you load the events into?",
     options: [
@@ -705,6 +754,7 @@ const QUESTIONS = [
   {
     id: 50,
     domain: 2,
+    category: 3,
     type: "single",
     question: "In a PySpark notebook, you need to save a cleaned DataFrame as a managed Delta table in the lakehouse. Which code should you use?",
     options: [
@@ -719,6 +769,7 @@ const QUESTIONS = [
   {
     id: 51,
     domain: 2,
+    category: 3,
     type: "single",
     question: "Your organization notices delays with Apache Spark jobs due to high demand on shared resources. You need to optimize Spark job execution time by configuring a custom Spark pool. What should you do?",
     options: [
@@ -733,6 +784,7 @@ const QUESTIONS = [
   {
     id: 52,
     domain: 2,
+    category: 3,
     type: "multiple",
     question: "You notice performance issues with Spark jobs due to inefficient resource allocation. You need to optimize the Spark pool configuration to improve performance and reduce costs. Which three actions should you perform? (Select THREE)",
     options: [
@@ -749,6 +801,7 @@ const QUESTIONS = [
   {
     id: 53,
     domain: 2,
+    category: 3,
     type: "multiple",
     question: "After updating a Spark runtime, jobs fail due to incompatible library versions. Which two actions resolve the compatibility issues? (Select TWO)",
     options: [
@@ -764,6 +817,7 @@ const QUESTIONS = [
   {
     id: 54,
     domain: 2,
+    category: 3,
     type: "single",
     question: "Your interactive notebook sessions take long to start on the shared starter pool, and you cannot change its node size. What should you do to get a faster, workload-sized session?",
     options: [
@@ -778,6 +832,7 @@ const QUESTIONS = [
   {
     id: 55,
     domain: 2,
+    category: 2,
     type: "single",
     question: "An analyst accidentally overwrote yesterday's data in the Delta table sales.fact_orders. You need to view the data as it existed before the overwrite using SQL. What should you do?",
     options: [
@@ -792,6 +847,7 @@ const QUESTIONS = [
   {
     id: 56,
     domain: 2,
+    category: 3,
     type: "single",
     question: "Data written by Spark into a lakehouse Delta table should be optimally sorted and compressed for the fastest Power BI and SQL reads, by default. Which capability does this?",
     options: [
@@ -806,6 +862,7 @@ const QUESTIONS = [
   {
     id: 57,
     domain: 2,
+    category: 2,
     type: "single",
     question: "You need to store lakehouse data as tables that support ACID transactions, time travel, and concurrency for both Spark and SQL access. What should you use?",
     options: [
@@ -820,6 +877,7 @@ const QUESTIONS = [
   {
     id: 58,
     domain: 2,
+    category: 3,
     type: "single",
     question: "You need to bulk load 1 TB of staged CSV data into a Fabric warehouse table with a single T-SQL statement. What should you use?",
     options: [
@@ -834,6 +892,7 @@ const QUESTIONS = [
   {
     id: 59,
     domain: 2,
+    category: 5,
     type: "single",
     question: "A warehouse load job transforms and reloads a 500-million-row fact table weekly. You need the load to be minimally logged and to get fresh statistics automatically. What should you do?",
     options: [
@@ -848,6 +907,7 @@ const QUESTIONS = [
   {
     id: 60,
     domain: 2,
+    category: 3,
     type: "single",
     question: "You run a TRY/CATCH T-SQL block containing COMMIT TRANSACTION without a preceding BEGIN TRANSACTION, and users report data is never inserted. You need the code to run successfully inside a transaction while still handling exceptions. What should you do?",
     options: [
@@ -862,6 +922,7 @@ const QUESTIONS = [
   {
     id: 61,
     domain: 2,
+    category: 5,
     type: "single",
     question: "After loading a large volume of new data with INSERT, warehouse queries become slow and the query plan shows cardinality mismatches. What should you do?",
     options: [
@@ -876,6 +937,7 @@ const QUESTIONS = [
   {
     id: 62,
     domain: 2,
+    category: 3,
     type: "single",
     question: "You maintain utility functions in a notebook named common_transforms and need to call them from several other notebooks without copying code or executing the whole notebook interactively. What should you use?",
     options: [
@@ -890,6 +952,7 @@ const QUESTIONS = [
   {
     id: 63,
     domain: 2,
+    category: 3,
     type: "single",
     question: "In a notebook, you need to read a CSV from the lakehouse Files section mounted under /Files/sales/daily.csv with headers into a DataFrame. Which code should you use?",
     options: [
@@ -904,6 +967,7 @@ const QUESTIONS = [
   {
     id: 64,
     domain: 2,
+    category: 4,
     type: "single",
     question: "Clickstream events must be available for analytics within seconds of being generated, continuously, 24/7. Which ingestion approach fits best?",
     options: [
@@ -918,6 +982,7 @@ const QUESTIONS = [
   {
     id: 65,
     domain: 2,
+    category: 1,
     type: "single",
     question: "You load sales data from an operational database daily, but only rows changed since the last load should be processed. Which pattern should you use?",
     options: [
@@ -932,6 +997,7 @@ const QUESTIONS = [
   {
     id: 66,
     domain: 2,
+    category: 2,
     type: "single",
     question: "You are modeling the gold layer of a Fabric warehouse for Power BI reporting. Sales metrics are stored once, with descriptive attributes normalized into separate tables joined by keys. What schema are you building?",
     options: [
@@ -946,6 +1012,7 @@ const QUESTIONS = [
   {
     id: 67,
     domain: 3,
+    category: 5,
     type: "single",
     question: "Data pipeline runs fail intermittently, causing delays in data processing. You need to monitor data pipeline runs to identify the root cause of failures. What should you do?",
     options: [
@@ -960,6 +1027,7 @@ const QUESTIONS = [
   {
     id: 68,
     domain: 3,
+    category: 5,
     type: "single",
     question: "Issues with data ingestion processes failing intermittently have delayed data availability for reporting. You need to determine the cause of these failures and monitor ingestion effectively. What should you do?",
     options: [
@@ -974,6 +1042,7 @@ const QUESTIONS = [
   {
     id: 69,
     domain: 3,
+    category: 5,
     type: "multiple",
     question: "There are issues with delayed data ingestion and transformation processes in a lakehouse. You need to identify and resolve the causes of these delays to improve efficiency. Which two actions should you perform? (Select TWO)",
     options: [
@@ -989,6 +1058,7 @@ const QUESTIONS = [
   {
     id: 70,
     domain: 3,
+    category: 5,
     type: "single",
     question: "You have a Fabric workspace that contains a lakehouse. You plan to ingest data into the lakehouse and need to monitor the ingestion process. What should you use?",
     options: [
@@ -1003,6 +1073,7 @@ const QUESTIONS = [
   {
     id: 71,
     domain: 3,
+    category: 5,
     type: "single",
     question: "A pipeline named Pipeline1 runs every morning and loads data into a lakehouse successfully, but the load takes longer than expected. You need to monitor the data transformation process to identify possible performance issues. What should you use?",
     options: [
@@ -1017,6 +1088,7 @@ const QUESTIONS = [
   {
     id: 72,
     domain: 3,
+    category: 5,
     type: "single",
     question: "A pipeline runs every 15 minutes, ingesting data and refreshing a Power BI report. Business users require notifications when ingestion is delayed or fails - the alert must trigger automatically when a condition is detected in changing data. What should you use?",
     options: [
@@ -1031,6 +1103,7 @@ const QUESTIONS = [
   {
     id: 73,
     domain: 3,
+    category: 5,
     type: "single",
     question: "Your Fabric capacity is nearing its limits and you need to analyze how much each workload (Spark, pipelines, SQL) consumes in Capacity Units over time. What should you use?",
     options: [
@@ -1045,6 +1118,7 @@ const QUESTIONS = [
   {
     id: 74,
     domain: 3,
+    category: 5,
     type: "single",
     question: "Users report that interactive warehouse queries intermittently stall for minutes during heavy nightly Spark loads. Capacity is on an F64 and usage shows near 100% CU. What is happening?",
     options: [
@@ -1059,6 +1133,7 @@ const QUESTIONS = [
   {
     id: 75,
     domain: 3,
+    category: 3,
     type: "single",
     question: "Query performance on a lakehouse has degraded due to an increasing number of small Parquet files generated during ingestion. You need to reduce the number of small files. What should you do?",
     options: [
@@ -1073,6 +1148,7 @@ const QUESTIONS = [
   {
     id: 76,
     domain: 3,
+    category: 3,
     type: "multiple",
     question: "Query performance on a Delta table has degraded due to small Parquet files. You need to optimize the Delta table to improve query efficiency. Which two actions should you perform? (Select TWO)",
     options: [
@@ -1088,6 +1164,7 @@ const QUESTIONS = [
   {
     id: 77,
     domain: 3,
+    category: 3,
     type: "single",
     question: "Spark jobs involving complex transformations and aggregations on Delta format data are slow. You need to enhance performance without modifying the existing codebase. What should you do?",
     options: [
@@ -1102,6 +1179,7 @@ const QUESTIONS = [
   {
     id: 78,
     domain: 3,
+    category: 3,
     type: "single",
     question: "Some lakehouse queries involving user-defined functions (UDFs) do not perform as expected. You need to ensure optimal query performance while maintaining use of UDFs. What should you do?",
     options: [
@@ -1116,6 +1194,7 @@ const QUESTIONS = [
   {
     id: 79,
     domain: 3,
+    category: 3,
     type: "single",
     question: "Spark jobs start failing across multiple notebooks after a runtime update. The environment shows several outdated library versions. What should you do first?",
     options: [
@@ -1130,6 +1209,7 @@ const QUESTIONS = [
   {
     id: 80,
     domain: 3,
+    category: 5,
     type: "single",
     question: "Warehouse users complain that specific dashboards are slow. You need to find the exact long-running T-SQL queries and who ran them over the past week. What should you use?",
     options: [
@@ -1144,6 +1224,7 @@ const QUESTIONS = [
   {
     id: 81,
     domain: 3,
+    category: 4,
     type: "multiple",
     question: "An eventstream processing real-time data is affected by frequent runtime errors. You need to identify and resolve the errors. Which three actions should you perform? (Select THREE)",
     options: [
@@ -1159,6 +1240,7 @@ const QUESTIONS = [
   {
     id: 82,
     domain: 3,
+    category: 4,
     type: "single",
     question: "Reports about delayed data availability show your batch pipeline cannot meet near-real-time SLAs. You need to optimize the ingestion process for timely data availability. What should you recommend?",
     options: [
@@ -1173,6 +1255,7 @@ const QUESTIONS = [
   {
     id: 83,
     domain: 3,
+    category: 3,
     type: "single",
     question: "Many analysts run small interactive Spark sessions on shared capacity, and session startup overhead wastes capacity units. You need to reduce startup cost by sharing a single Spark session among multiple users. What should you enable?",
     options: [
@@ -1187,6 +1270,7 @@ const QUESTIONS = [
   {
     id: 84,
     domain: 3,
+    category: 3,
     type: "single",
     question: "A Spark job alternates between under-utilized and overloaded executor counts as data volume changes across pipeline stages. Which setting should you adjust?",
     options: [
@@ -1201,6 +1285,7 @@ const QUESTIONS = [
   {
     id: 85,
     domain: 3,
+    category: 5,
     type: "single",
     question: "You need to understand how much of your capacity's CU was consumed by each item over the last 14 days and which items push usage above 100%. Which feature provides this analysis?",
     options: [
@@ -1215,6 +1300,7 @@ const QUESTIONS = [
   {
     id: 86,
     domain: 3,
+    category: 5,
     type: "single",
     question: "A Dataflow Gen2 refresh runs for hours and is the longest item in the capacity metrics. Which action typically improves its runtime most?",
     options: [
@@ -1229,6 +1315,7 @@ const QUESTIONS = [
   {
     id: 87,
     domain: 3,
+    category: 3,
     type: "single",
     question: "Time travel on a frequently updated Delta table takes growing storage because obsolete files are never cleaned. You need to remove files older than 7 days. What should you do?",
     options: [
@@ -1243,6 +1330,7 @@ const QUESTIONS = [
   {
     id: 88,
     domain: 3,
+    category: 3,
     type: "single",
     question: "Queries on a yearly-partitioned sales Delta table always filter by Month and SalesRegion. Small-file counts and partition scans are hurting performance. What should you do?",
     options: [
@@ -1257,6 +1345,7 @@ const QUESTIONS = [
   {
     id: 89,
     domain: 3,
+    category: 1,
     type: "single",
     question: "A flaky API source occasionally fails during a Copy activity. You need the pipeline to attempt the activity again automatically before failing. What should you configure?",
     options: [
@@ -1271,6 +1360,7 @@ const QUESTIONS = [
   {
     id: 90,
     domain: 3,
+    category: 5,
     type: "single",
     question: "You need to review a Spark notebook's execution history, including run duration, stage metrics, and logs for a failed run yesterday. Where in the Monitoring hub should you look?",
     options: [
@@ -1285,6 +1375,7 @@ const QUESTIONS = [
   {
     id: 91,
     domain: 3,
+    category: 5,
     type: "single",
     question: "Business users must be emailed automatically whenever a semantic model refresh fails before 08:00 so they can act before trading hours. What should you use?",
     options: [
@@ -1299,6 +1390,7 @@ const QUESTIONS = [
   {
     id: 92,
     domain: 3,
+    category: 5,
     type: "single",
     question: "After adding a new team's workloads to your F32 capacity, all Fabric items slow down at month-end. The Capacity Metrics app shows CU at 100% for hours with heavy throttling. What is the most direct remediation?",
     options: [
@@ -1313,6 +1405,7 @@ const QUESTIONS = [
   {
     id: 93,
     domain: 3,
+    category: 3,
     type: "single",
     question: "You want small-file compaction, V-Order maintenance, and old-file cleanup to run automatically on your lakehouse tables without manual notebook runs. What should you implement?",
     options: [
@@ -1327,6 +1420,7 @@ const QUESTIONS = [
   {
     id: 94,
     domain: 3,
+    category: 3,
     type: "single",
     question: "Files arrive already V-ordered from an upstream system. Your Spark writes re-sort data, adding cost with no query benefit. What should you do?",
     options: [
@@ -1341,6 +1435,7 @@ const QUESTIONS = [
   {
     id: 95,
     domain: 3,
+    category: 4,
     type: "single",
     question: "You need to confirm whether events are flowing through an eventstream, how many were processed, and where drops occur. What should you check?",
     options: [
@@ -1355,6 +1450,7 @@ const QUESTIONS = [
   {
     id: 96,
     domain: 3,
+    category: 5,
     type: "single",
     question: "Development experiments repeatedly degrade the performance of production reports on a shared capacity. What is the recommended isolation fix?",
     options: [
@@ -1369,6 +1465,7 @@ const QUESTIONS = [
   {
     id: 97,
     domain: 3,
+    category: 5,
     type: "single",
     question: "Your organization's capacity sits idle overnight and on weekends. You need to reduce costs without deleting the capacity's content. What should you do?",
     options: [
@@ -1383,6 +1480,7 @@ const QUESTIONS = [
   {
     id: 98,
     domain: 3,
+    category: 5,
     type: "single",
     question: "You need to investigate a specific Dataflow Gen2 refresh that failed three days ago, including its refresh history and stage durations. Where can you find this?",
     options: [
@@ -1397,6 +1495,7 @@ const QUESTIONS = [
   {
     id: 99,
     domain: 3,
+    category: 1,
     type: "single",
     question: "On-call engineers must be notified immediately when a critical pipeline fails, with the error details included in a Teams message. What should you add to the pipeline?",
     options: [
@@ -1411,6 +1510,7 @@ const QUESTIONS = [
   {
     id: 100,
     domain: 3,
+    category: 3,
     type: "single",
     question: "A notebook writes thousands of tiny files per run to a Delta table, degrading reads. You need fewer, larger output files written automatically during Spark writes. What should you do?",
     options: [

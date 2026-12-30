@@ -79,6 +79,11 @@ header p{color:#8899aa;font-size:0.95em}
 .question-nav button.answered{background:#1d3a5f;color:#e1e8f0;border-color:#2a4a6f}
 .question-nav button.correct-nav{background:#123326;color:#3ddc97;border-color:#3ddc97}
 .question-nav button.wrong-nav{background:#3a1a1a;color:#f44336;border-color:#f44336}
+.category-filter{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 0;max-width:760px}
+.category-btn{padding:8px 13px;border:1px solid #1d3a5f;background:#12283f;color:#bccdd8;border-radius:20px;cursor:pointer;font-size:0.78em;font-weight:600;transition:all 0.2s;line-height:1.3}
+.category-btn:hover{border-color:#3ddc97;color:#e1e8f0}
+.category-btn.active{background:#123326;border-color:#3ddc97;color:#3ddc97}
+.category-note{margin-top:10px;color:#8899aa;font-size:0.82em}
 .hidden{display:none}
 *{-webkit-tap-highlight-color:transparent}
 /* Tablet and small desktop */
@@ -154,12 +159,20 @@ header p{color:#8899aa;font-size:0.95em}
 <script src="questions.js"></script>
 <script>
 const EXAM_SECONDS = 100 * 60; // 100-minute exam
-let state={started:false,current:0,order:[],answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+let state={started:false,current:0,order:[],category:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
 const app=document.getElementById('app');
 const domainNames={1:"Implement & Manage Analytics",2:"Ingest & Transform Data",3:"Monitor & Optimize"};
 const domainClasses={1:"domain-1",2:"domain-2",3:"domain-3"};
 const letters=['A','B','C','D','E','F'];
 const STORAGE_KEY='dp700-exam-state';
+const CATEGORIES={
+1:'Data Ingestion & Orchestration',
+2:'Lakehouse & Delta Lake',
+3:'Spark & Data Transformation',
+4:'Real-Time Intelligence',
+5:'Security, Monitoring & Optimization'
+};
+let selectedCategory=null;
 
 function saveState(){
   try{
@@ -168,6 +181,7 @@ function saveState(){
       started:state.started,
       current:state.current,
       order:state.order,
+      category:state.category,
       answers:state.answers,
       revealed:state.revealed,
       seconds:state.seconds,
@@ -189,13 +203,15 @@ function loadState(){
     if(!s||s.version!==1||typeof s.current!=='number'||s.current<0||s.current>=QUESTIONS.length)return null;
     if(!s.answers||typeof s.answers!=='object')return null;
     // validate question order (older saves have no order, so use the original order)
-    if(!Array.isArray(s.order)||s.order.length!==QUESTIONS.length||new Set(s.order).size!==QUESTIONS.length||s.order.some(qi=>!(qi>=0&&qi<QUESTIONS.length))){
+    if(!Array.isArray(s.order)||!s.order.length||s.order.length>QUESTIONS.length||new Set(s.order).size!==s.order.length||s.order.some(qi=>!Number.isInteger(qi)||qi<0||qi>=QUESTIONS.length)){
       s.order=QUESTIONS.map((_,i)=>i);
     }
+    if(!Number.isInteger(s.category)||s.category<0||s.category>5)s.category=0;
+    if(s.current>=s.order.length)return null;
     // validate every saved answer index
     for(const k of Object.keys(s.answers)){
       const qi=Number(k);
-      if(!(qi>=0&&qi<QUESTIONS.length))return null;
+      if(!(qi>=0&&qi<s.order.length))return null;
       const ans=s.answers[k];
       if(!Array.isArray(ans))return null;
       for(const a of ans)if(!(a>=0&&a<QUESTIONS[s.order[qi]].options.length))return null;
@@ -208,26 +224,40 @@ function loadState(){
 function renderStart(){
 const saved=loadState();
 const hasProgress=saved&&saved.started&&!saved.submitted;
+if(selectedCategory===null)selectedCategory=hasProgress&&typeof saved.category==='number'?saved.category:0;
+const resuming=hasProgress&&(saved.category||0)===selectedCategory;
+const counts={};QUESTIONS.forEach(q=>counts[q.category]=(counts[q.category]||0)+1);
+const categoryButtons=[`<button class="category-btn ${selectedCategory===0?'active':''}" onclick="setCategory(0)">All (${QUESTIONS.length})</button>`,
+...Object.keys(CATEGORIES).map(c=>`<button class="category-btn ${selectedCategory===Number(c)?'active':''}" onclick="setCategory(${c})">P${c} &middot; ${CATEGORIES[c]} (${counts[c]||0})</button>`)].join('');
+const selectedCount=selectedCategory?(counts[selectedCategory]||0):QUESTIONS.length;
 app.innerHTML=`
 <div class="start-screen">
 <h2>DP-700 Mock Exam</h2>
 <p>Microsoft Fabric Data Engineer Associate &mdash; Practice Test</p>
 <p style="color:#3ddc97;margin-top:10px">Passing score: 700/1000 (70%) &bull; Duration: 100 minutes</p>
+<div class="category-filter" role="group" aria-label="Filter questions by category">${categoryButtons}</div>
+<p class="category-note">Selected: <strong>${selectedCategory?'P'+selectedCategory+' &mdash; '+CATEGORIES[selectedCategory]:'All categories'}</strong> (${selectedCount} questions)</p>
 <div class="info-grid">
 <div class="info-item"><h4>Domain 1</h4><p>Implement &amp; manage an analytics solution (30-35%)</p></div>
 <div class="info-item"><h4>Domain 2</h4><p>Ingest &amp; transform data (30-35%)</p></div>
 <div class="info-item"><h4>Domain 3</h4><p>Monitor &amp; optimize an analytics solution (30-35%)</p></div>
 </div>
-${hasProgress?`<p style="margin-top:20px;color:#4aa3e8;font-weight:600">&#128190; Saved progress found (${Object.keys(saved.answers).length} answered, ${Math.floor(saved.seconds/60)} min left) &mdash; Start Exam will resume it.</p>`:''}
+${hasProgress?`<p style="margin-top:20px;color:#4aa3e8;font-weight:600">&#128190; Saved progress found (${Object.keys(saved.answers).length} answered, ${Math.floor(saved.seconds/60)} min left)${resuming?' &mdash; Start Exam will resume it.':' &mdash; starting a different category replaces it.'}</p>`:''}
 <p style="margin-top:20px;color:#8899aa">Multiple choice &amp; multiple response questions included.<br>No penalty for guessing. Timer counts down from 100:00 and auto-submits at zero.</p>
 <div style="display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap">
-<button class="btn btn-primary" onclick="startExam()" style="font-size:1.1em;padding:15px 40px">${hasProgress?'Resume Exam':'Start Exam'}</button>
+<button class="btn btn-primary" onclick="startExam()" style="font-size:1.1em;padding:15px 40px">${resuming?'Resume Exam':'Start Exam'}</button>
 ${hasProgress?`<button class="btn btn-secondary" onclick="clearProgress()">Discard Saved Progress</button>`:''}
 <a href="glossary.html" class="btn btn-secondary" style="text-decoration:none;font-size:1em;padding:15px 24px;display:inline-block">Service Glossary</a>
 <a href="cheatsheet.html" class="btn btn-secondary" style="text-decoration:none;font-size:1em;padding:15px 24px;display:inline-block">Cheatsheet</a>
 <a href="flashcards.html" class="btn btn-secondary" style="text-decoration:none;font-size:1em;padding:15px 24px;display:inline-block">Flashcards</a>
+<a href="../certyiq-dp-700/index.html" class="btn btn-secondary" style="text-decoration:none;font-size:1em;padding:15px 24px;display:inline-block">CertyIQ DP-700</a>
 </div>
 </div>`;
+}
+
+function setCategory(category){
+selectedCategory=category;
+renderStart();
 }
 
 function clearProgress(){
@@ -240,12 +270,13 @@ function cancelExam(){
 if(!confirm('Cancel the exam and return to the home screen? Your progress is saved and will resume when you come back.'))return;
 clearInterval(state.timer);
 saveState();
-state={started:false,current:0,order:[],answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+state={started:false,current:0,order:[],category:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+selectedCategory=null;
 renderStart();
 }
 
-function shuffleQuestions(){
-const order=QUESTIONS.map((_,i)=>i);
+function shuffleQuestions(category){
+const order=QUESTIONS.map((_,i)=>i).filter(i=>!category||QUESTIONS[i].category===category);
 for(let i=order.length-1;i>0;i--){
 const j=Math.floor(Math.random()*(i+1));
 [order[i],order[j]]=[order[j],order[i]];
@@ -255,15 +286,19 @@ return order;
 
 function startExam(){
 const saved=loadState();
-if(saved&&saved.started&&!saved.submitted){
+const hasSaved=!!(saved&&saved.started&&!saved.submitted);
+if(hasSaved&&(saved.category||0)===selectedCategory){
 state.current=saved.current;
 state.order=saved.order;
+state.category=saved.category||0;
 state.answers=saved.answers;
 state.revealed=saved.revealed||{};
 state.seconds=saved.seconds;
 }else{
+if(hasSaved&&!confirm('Start a new exam? Your saved progress will be replaced.'))return;
 state.current=0;
-state.order=shuffleQuestions();
+state.category=selectedCategory||0;
+state.order=shuffleQuestions(state.category);
 state.answers={};
 state.revealed={};
 state.seconds=EXAM_SECONDS;
@@ -336,7 +371,7 @@ app.innerHTML=`
 <span class="domain-badge ${domainClasses[q.domain]}">${domainNames[q.domain]}</span>
 <div class="question-number">Question ${state.current+1}</div>
 <div class="question-text">${q.question}</div>
-<div class="question-type">${multi?'&#9656; Select ALL that apply':'&#9656; Single best answer'}</div>
+<div class="question-type">P${q.category} &middot; ${CATEGORIES[q.category]||'General'} &nbsp;|&nbsp; ${multi?'&#9656; Select ALL that apply':'&#9656; Single best answer'}</div>
 <ul class="options">${optionsHtml}</ul>
 ${explHtml}
 </div>
@@ -400,7 +435,7 @@ const userAns=(state.answers[i]||[]).slice().sort();
 const correctAns=q.answer.slice().sort();
 if(arraysEqual(userAns,correctAns)){correct++;domainStats[q.domain].c++}
 });
-const score=Math.round(correct/QUESTIONS.length*1000);
+const score=Math.round(correct/state.order.length*1000);
 const passed=score>=700;
 const used=EXAM_SECONDS-state.seconds;
 const m=Math.floor(used/60);const s=used%60;
@@ -413,7 +448,7 @@ app.innerHTML=`
 <div class="results-screen">
 <h2>${passed?'Congratulations!':'Keep Studying!'}</h2>
 <div class="score-circle ${passed?'pass':'fail'}">${score}<small>out of 1000</small></div>
-<p style="font-size:1.2em;margin:10px 0">${correct} of ${QUESTIONS.length} correct (${Math.round(correct/QUESTIONS.length*100)}%)</p>
+<p style="font-size:1.2em;margin:10px 0">${correct} of ${state.order.length} correct (${Math.round(correct/state.order.length*100)}%)</p>
 <p style="color:#8899aa">Time used: ${m}m ${s}s &bull; ${passed?'You passed!':'Passing score is 700'}</p>
 <div class="domain-results">${domainCards}</div>
 <div style="display:flex;gap:15px;justify-content:center;margin-top:20px;flex-wrap:wrap">
@@ -435,7 +470,8 @@ else renderResults();
 }
 
 function retakeExam(){
-state={started:false,current:0,order:[],answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+state={started:false,current:0,order:[],category:0,answers:{},revealed:{},submitted:false,timer:null,seconds:EXAM_SECONDS,showReview:false};
+selectedCategory=null;
 clearState();
 renderStart();
 }
@@ -448,6 +484,7 @@ const saved=loadState();
 if(!saved||!saved.started)return;
 state.current=saved.current;
 state.order=saved.order;
+state.category=saved.category||0;
 state.answers=saved.answers;
 state.revealed=saved.revealed||{};
 state.seconds=saved.seconds;

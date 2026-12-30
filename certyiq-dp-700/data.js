@@ -25,7 +25,8 @@ const DP700_QUESTIONS = [
       4,
       5,
       6
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 2,
@@ -49,7 +50,8 @@ const DP700_QUESTIONS = [
     "explanation": "B. an eventhouse .\n\n- T-SQL, KQL and Spark can be used on Eventhouse\n\n- T-SQL & Spark can be used on Lakehouse\n\nAn eventhouse suggests the focus is on storing event-based or streaming data. While the data itself is semi-structured and written using Apache Spark, the choice of an eventhouse aligns with scenarios where real-time ingestion and analysis of data streams are required. Additionally, an eventhouse is optimized for applications handling high-frequency data events, making it suitable for Spark-based write operations and enabling the integration of T-SQL, KQL, and Spark query capabilities.\n\nWhy the Other Options are Incorrect\n\nStorage TypeWhy it doesn't fit the requirementsB. EventhousePrimarily designed for real-time streaming data and log analytics using KQL. While it can interact with Spark and T-SQL, it is not the primary storage solution when the data must be natively written using Spark and queried heavily via traditional T-SQL.C. DatamartA legacy Power BI feature meant for small-scale, relational data entry that relies on Power Query and an Azure SQL Database backend, not Spark engines.D. WarehouseFabric Synapse Data Warehouses are optimized for T-SQL centric workloads (both reading and writing). A Warehouse does not support direct Spark writes to its managed tables; data must be written using T-SQL commands.",
     "sourcePages": [
       6
-    ]
+    ],
+    "category": 4
   },
   {
     "id": 3,
@@ -73,7 +75,8 @@ const DP700_QUESTIONS = [
     "explanation": "B: a data pipeline.\n\nThe pipeline in Fabric works same way as pipeline in Data Factory. It supports the use of self-hosted Integrated Runtime (IR) which is used to establish connection between a private network (on-prem) and Azure cloud.\n\nA data pipeline is the most suitable tool for moving data between different sources and destinations. In this case, you need to copy data from your on-premises Microsoft SQL Server database (Database1) to your Fabric warehouse (Warehouse1). A data pipeline can efficiently handle this task by allowing you to define and manage the data transfer process.\n\nWhy the Other Options are Incorrect\n\nA. a Dataflow Gen1 dataflow: Dataflow Gen1 is a legacy Power BI asset type. Even if the question meant Dataflow Gen2 (which is the Fabric standard), dataflows are intended for ETL/light transformations and are significantly slower than pipelines for large-scale hybrid ingestion.\nC. a KQL queryset: A KQL queryset is used exclusively to write and execute Kusto Query Language queries against an Eventhouse or KQL database. It cannot ingest or copy data between external SQL servers and a Fabric warehouse.\nD. a notebook: While a Spark notebook can connect to an on-premises SQL Server, it requires complex network configuration (such as VNet injection or private endpoints) to bypass or interact with an on-premises gateway. It is not the out-of-the-box or primary tool for this specific hybrid copying task.",
     "sourcePages": [
       7
-    ]
+    ],
+    "category": 1
   },
   {
     "id": 4,
@@ -98,7 +101,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       7,
       8
-    ]
+    ],
+    "category": 1
   },
   {
     "id": 5,
@@ -124,7 +128,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       8,
       9
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 6,
@@ -152,7 +157,8 @@ const DP700_QUESTIONS = [
       10,
       11,
       12
-    ]
+    ],
+    "category": 3
   },
   {
     "id": 7,
@@ -183,7 +189,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       12,
       13
-    ]
+    ],
+    "category": 2
   },
   {
     "id": 8,
@@ -207,7 +214,8 @@ const DP700_QUESTIONS = [
     "explanation": "A.Enable high concurrency for notebooks: High concurrency allows multiple notebooks to share the same Apache Spark session. This setting ensures that different notebooks can run simultaneously within the same session, facilitating collaboration and efficient resource usage.\n\nWhy the Other Options are Incorrect\n\nB. Enable dynamic allocation for the Spark pool: This feature dynamically scales the number of Spark executors up or down based on the workload volume. It does not allow separate notebooks to share the same session memory space.\nC. Change the runtime version: Changing the Fabric Spark runtime (e.g., upgrading from Spark 3.4 to 3.5) changes the underlying library versions, but it has no impact on session sharing or isolation boundaries.\nD. Increase the number of executors: This adds more computing horsepower to a specific cluster instance but does not merge isolated sessions or allow cross-notebook resource sharing.",
     "sourcePages": [
       13
-    ]
+    ],
+    "category": 3
   },
   {
     "id": 9,
@@ -237,7 +245,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       13,
       14
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 10,
@@ -262,7 +271,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       14,
       15
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 11,
@@ -286,7 +296,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       15,
       16
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 12,
@@ -310,7 +321,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       16,
       17
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 13,
@@ -334,7 +346,8 @@ const DP700_QUESTIONS = [
     "explanation": "Microsoft Fabric's deployment pipelines provide a built-in mechanism to manage and validate the deployment of artifacts like warehouses. When you use a deployment pipeline to move Warehouse1 from one workspace (Workspace1) to another (Workspace2), the pipeline automatically checks for issues such as invalid references or missing dependencies during the deployment process.",
     "sourcePages": [
       17
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 14,
@@ -360,7 +373,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       17,
       18
-    ]
+    ],
+    "category": 4
   },
   {
     "id": 15,
@@ -385,7 +399,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       18,
       19
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 16,
@@ -415,7 +430,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       19,
       20
-    ]
+    ],
+    "category": 2
   },
   {
     "id": 17,
@@ -439,7 +455,8 @@ const DP700_QUESTIONS = [
     "explanation": "B. a managed private endpoint.\n\nManaged Private Endpoint: This allows secure and private communication between Azure services without exposing data to the public internet. By creating a managed private endpoint, you can establish a direct connection between the Apache Spark job in Workspace1 and the Azure SQL database (Source1) while keeping public internet access disabled. This approach ensures that data transfer happens securely within the Azure network.\n\nTo ensure that Job1 can access the data in Source1, you need to create a managed private endpoint. This will allow the Spark job to securely connect to the Azure SQL database without requiring public internet access.",
     "sourcePages": [
       20
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 18,
@@ -467,7 +484,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       20,
       21
-    ]
+    ],
+    "category": 2
   },
   {
     "id": 19,
@@ -494,7 +512,8 @@ const DP700_QUESTIONS = [
       21,
       22,
       23
-    ]
+    ],
+    "category": 1
   },
   {
     "id": 20,
@@ -518,7 +537,8 @@ const DP700_QUESTIONS = [
     "explanation": "Fabric Admin: Possesses the highest level of permissions within the Fabric environment, enabling the creation of domains and subdomains, as well as the assignment of resources to those subdomains.\n\nWhy the Other Options are Incorrect\n\nA. workspace Admin: This role only gives administrative control over a single specific workspace. It provides zero permissions to create domains, subdomains, or manage tenant-wide organizational boundaries.\nB. domain admin: A Domain Admin can manage an existing domain (such as creating subdomains or assigning workspaces to it). However, because the user must first create the new top-level domain, they cannot use this role to kick off the process.\nC. domain contributor: This is a lower-level role inside an existing domain that allows users to assign workspaces to that domain, but lacks permissions to create domains or subdomains.",
     "sourcePages": [
       24
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 21,
@@ -543,7 +563,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       24,
       25
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 22,
@@ -567,7 +588,8 @@ const DP700_QUESTIONS = [
     "explanation": "A. Share Lakehouse1 with User1 directly and select Read all SQL endpoint data.\n\nShare Lakehouse1 with User1 directly and select Read all SQL endpoint data: This approach grants User1 read access specifically to the table data in Lakehouse1 through the SQL endpoint, without giving them broader permissions in Workspace1 or access to other items. By directly sharing Lakehouse1 and selecting the \"Read all SQL endpoint data\" option, you ensure User1 can use SQL to analyze the data while preventing them from using Apache Spark to query the underlying files.",
     "sourcePages": [
       25
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 23,
@@ -592,7 +614,8 @@ const DP700_QUESTIONS = [
       25,
       26,
       27
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 24,
@@ -618,7 +641,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       27,
       28
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 25,
@@ -644,7 +668,8 @@ const DP700_QUESTIONS = [
     "explanation": "D. Run deployPipeline1 without modifying the items in Workspace2.\n\nWhen items in Workspace1 and Workspace2 are paired and you run the deployment pipeline (deployPipeline1), the pipeline will automatically update the paired items in Workspace2 with the changes made in Workspace1. This means that the modifications in Workspace1 will overwrite the corresponding items in Workspace2 without requiring any additional steps.",
     "sourcePages": [
       29
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 26,
@@ -669,7 +694,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       29,
       30
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 27,
@@ -693,7 +719,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       30,
       31
-    ]
+    ],
+    "category": 3
   },
   {
     "id": 28,
@@ -717,7 +744,8 @@ const DP700_QUESTIONS = [
     "explanation": "OPTIMIZE: This command is used to compact small files into larger ones and optimize the layout of data in a Delta table. By running the OPTIMIZE command on Table1, you can consolidate the Parquet files and improve the performance of read and write operations on the table. To consolidate the underlying Parquet files in Table1, you should run the OPTIMIZE command.",
     "sourcePages": [
       31
-    ]
+    ],
+    "category": 3
   },
   {
     "id": 29,
@@ -744,7 +772,8 @@ const DP700_QUESTIONS = [
     "explanation": "The Location shows the Workspace.\n\nLocation: This column displays the workspace where the item is being executed, helping you pinpoint the exact workspace of the item.\n\nReference:\n\nhttps://learn.microsoft.com/en-us/training/modules/monitor-fabric-items/3-use-monitor-hub",
     "sourcePages": [
       32
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 30,
@@ -770,7 +799,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       32,
       33
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 31,
@@ -795,7 +825,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       33,
       34
-    ]
+    ],
+    "category": 2
   },
   {
     "id": 32,
@@ -819,7 +850,8 @@ const DP700_QUESTIONS = [
     "explanation": "D. a semantic link in a notebook.\n\nSemantic link in a notebook: This approach allows you to dynamically execute operations and monitor the refresh progress of the semantic model (Model1) within the interactive and flexible environment of a notebook. By using a semantic link, you can write custom scripts to trigger the refresh process and track its progress in real-time. This method provides a high degree of control and visibility over the operations on your semantic model.",
     "sourcePages": [
       34
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 33,
@@ -844,7 +876,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       34,
       35
-    ]
+    ],
+    "category": 4
   },
   {
     "id": 34,
@@ -869,7 +902,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       35,
       36
-    ]
+    ],
+    "category": 4
   },
   {
     "id": 35,
@@ -894,7 +928,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       36,
       37
-    ]
+    ],
+    "category": 4
   },
   {
     "id": 36,
@@ -919,7 +954,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       37,
       38
-    ]
+    ],
+    "category": 4
   },
   {
     "id": 37,
@@ -946,7 +982,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       38,
       39
-    ]
+    ],
+    "category": 3
   },
   {
     "id": 38,
@@ -973,7 +1010,8 @@ const DP700_QUESTIONS = [
       40,
       41,
       42
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 39,
@@ -995,7 +1033,8 @@ const DP700_QUESTIONS = [
     "explanation": "The method notebookutils.credentials.getSecret() in Microsoft Fabric does not accept a Key Vault URL. Instead, it requires the name of a linked service (which securely points to the Key Vault) and the name of the secret.",
     "sourcePages": [
       42
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 40,
@@ -1018,7 +1057,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       42,
       43
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 41,
@@ -1040,7 +1080,8 @@ const DP700_QUESTIONS = [
     "explanation": "No, this solution does not meet the goal. The notebookutils.credentials.getSecret method requires the key vault URL and the name of the secret, not the name of a linked service.",
     "sourcePages": [
       43
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 42,
@@ -1065,7 +1106,8 @@ const DP700_QUESTIONS = [
       43,
       44,
       45
-    ]
+    ],
+    "category": 3
   },
   {
     "id": 43,
@@ -1091,7 +1133,8 @@ const DP700_QUESTIONS = [
       45,
       46,
       47
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 44,
@@ -1116,7 +1159,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       47,
       48
-    ]
+    ],
+    "category": 1
   },
   {
     "id": 45,
@@ -1140,7 +1184,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       49,
       50
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 46,
@@ -1166,7 +1211,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       50,
       51
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 47,
@@ -1190,7 +1236,8 @@ const DP700_QUESTIONS = [
     "explanation": "C. Contents (Read and write) only.\n\nTo commit code to GitHub while adhering to the principle of least privilege, you need permissions limited to Contents (Read and write) to access and update the repository's content. This ensures you can perform the required actions without granting unnecessary permissions like Actions, which are not needed for committing code.",
     "sourcePages": [
       51
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 48,
@@ -1215,7 +1262,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       51,
       52
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 49,
@@ -1244,7 +1292,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       52,
       53
-    ]
+    ],
+    "category": 1
   },
   {
     "id": 50,
@@ -1268,7 +1317,8 @@ const DP700_QUESTIONS = [
     "explanation": "A. \"@pipeline().parameters.param1\"\n\nYou're working with a Microsoft Fabric data pipeline and want to pass a parameter (param1) of type int into the pipeline and ensure it's properly evaluated inside an expression.\n\nThis is a string that tells the pipeline engine to evaluate the parameter expression at runtime. The @ prefix outside the quotes is used by the pipeline expression language to distinguish dynamic content from static text.",
     "sourcePages": [
       53
-    ]
+    ],
+    "category": 1
   },
   {
     "id": 51,
@@ -1293,7 +1343,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       53,
       54
-    ]
+    ],
+    "category": 1
   },
   {
     "id": 52,
@@ -1323,7 +1374,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       54,
       55
-    ]
+    ],
+    "category": 3
   },
   {
     "id": 53,
@@ -1352,7 +1404,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       55,
       56
-    ]
+    ],
+    "category": 1
   },
   {
     "id": 54,
@@ -1381,7 +1434,8 @@ const DP700_QUESTIONS = [
       56,
       57,
       58
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 55,
@@ -1407,7 +1461,8 @@ const DP700_QUESTIONS = [
       58,
       59,
       60
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 56,
@@ -1431,7 +1486,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       60,
       61
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 57,
@@ -1455,7 +1511,8 @@ const DP700_QUESTIONS = [
     "explanation": "C. FUNCTION\n\nTo implement Row-Level Security (RLS) in a Microsoft Fabric Warehouse (or Synapse/Data Warehouse- like environment), a user-defined function (UDF) is typically required.\n\nThis function acts as a predicate (a filter condition) that defines which rows a user can access based on their identity.",
     "sourcePages": [
       61
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 58,
@@ -1480,7 +1537,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       61,
       62
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 59,
@@ -1506,7 +1564,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       62,
       63
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 60,
@@ -1530,7 +1589,8 @@ const DP700_QUESTIONS = [
     "explanation": "B. a deployment pipeline.\n\nIt’s the purpose-built solution in Microsoft Fabric for deployment, validation, and environment management.",
     "sourcePages": [
       63
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 61,
@@ -1556,7 +1616,8 @@ const DP700_QUESTIONS = [
       64,
       65,
       66
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 62,
@@ -1582,7 +1643,8 @@ const DP700_QUESTIONS = [
       66,
       67,
       68
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 63,
@@ -1608,7 +1670,8 @@ const DP700_QUESTIONS = [
     "explanation": "B. 2.\n\nIn Microsoft Fabric Git integration, you can select and commit changed artifacts from your workspace directly back to your synchronized repository. However, there are dependency and structural constraints regarding how items are bundled within a single commit:\n\n1. Paired Artifact Grouping: A Power BI report and its corresponding upstream semantic model (e.g., Report2 and Semanticmodel2) share a direct lineage and are recognized as a single interdependent logical component. Therefore, they can be selected and securely pushed together in one single Git commit (Commit 1).\n2. Independent Artifact Isolation: An independent semantic model (Semanticmodel1) that does not share a combined lineage with the report cannot be bundled into that same multi-item commit group. It is processed as a separate operational structural change, requiring its own independent commit (Commit 2).",
     "sourcePages": [
       69
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 64,
@@ -1633,7 +1696,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       69,
       70
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 65,
@@ -1658,7 +1722,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       70,
       71
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 66,
@@ -1681,7 +1746,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       72,
       73
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 67,
@@ -1706,7 +1772,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       73,
       74
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 68,
@@ -1730,7 +1797,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       74,
       75
-    ]
+    ],
+    "category": 3
   },
   {
     "id": 69,
@@ -1755,7 +1823,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       75,
       76
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 70,
@@ -1779,7 +1848,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       76,
       77
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 71,
@@ -1803,7 +1873,8 @@ const DP700_QUESTIONS = [
     "explanation": "Correct Answer: B\n\nTechnical Justification:\n\nOption B (Direct Lake on Mirrored Lakehouse) is the optimal solution. Direct Lake storage mode enables the Power BI semantic model to query Parquet files directly from the Fabric Lakehouse in OneLake without caching data into the VertiPaq engine. Because DB1 is already mirrored into OneLake via Fabric Database Mirroring, the data is kept in near real-time synchronization automatically by the Fabric platform. This architecture provides interactive query performance comparable to Import mode, ensures updated data visibility as the mirror applies changes, and completely eliminates query load on the source Azure SQL database (DB1) since all read operations target the OneLake copy.\nOption A (Dataflow to Dataset) introduces latency and operational overhead. Dataflows require scheduled refreshes to move data from the Lakehouse into a Power BI dataset (Import mode). This prevents access to \"updated data\" in real-time, adds ETL complexity, and consumes additional capacity resources for the refresh operations.\nOption C (DirectQuery to DB1) violates the load minimization requirement. DirectQuery executes every user interaction (filter, slice, visual render) as a T-SQL query against the live Azure SQL database (DB1). This directly increases CPU, IO, and connection load on the production source system, which the requirement explicitly forbids.\nOption D (Import Mode from Lakehouse) fails the \"updated data\" requirement. Import mode requires a full or incremental dataset refresh to pick up changes from the Lakehouse. This creates a staleness window where reports do not reflect the latest mirrored data, preventing truly interactive access to updated data.\n\nReferences:\n\nDirect Lake mode in Power BI Mirror Azure SQL Database in Microsoft Fabric",
     "sourcePages": [
       78
-    ]
+    ],
+    "category": 2
   },
   {
     "id": 72,
@@ -1828,7 +1899,8 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       78,
       79
-    ]
+    ],
+    "category": 5
   },
   {
     "id": 73,
@@ -1853,6 +1925,7 @@ const DP700_QUESTIONS = [
     "sourcePages": [
       79,
       80
-    ]
+    ],
+    "category": 3
   }
 ];
