@@ -55,6 +55,40 @@
       .replace(/'/g, '&#39;');
   }
 
+  function formatText(value) {
+    const raw = String(value == null ? '' : value).replace(/\r\n?/g, '\n');
+    // Put bullet markers that were glued to the previous sentence on their own line.
+    const withBullets = raw.replace(/([^\n])[ \t]*(?=•)/g, '$1\n');
+    const lines = withBullets.split('\n');
+    const out = [];
+    let hasContent = false;
+
+    lines.forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line) return;
+
+      const isBullet = /^[•\-*✔✓▪◦]/.test(line);
+      const isNumbered = /^\d+[.)]\s+/.test(line);
+      const isShort = line.length <= 120;
+      const isHeading = isShort && (
+        /^(Overview|Existing Environment|Requirements|Planned Changes|Technical Requirements|Data Transformation|Data Security|Solution|Note|Why\b|Reference\b|Correct Answer|Answer\b|Explanation\b|Important\b|Tip\b)/i.test(line) ||
+        /\s-\s*$/.test(line) ||
+        /^[A-Z][A-Za-z0-9 &/.,()-]{2,60}:$/.test(line)
+      );
+      const isAnswerLead = !hasContent && isShort && /^[A-F]\.\s/.test(line);
+
+      const classes = ['text-line'];
+      if (isBullet || isNumbered) classes.push('text-bullet');
+      else if (isAnswerLead) classes.push('text-answer');
+      else if (isHeading) classes.push('text-heading');
+
+      out.push(`<p class="${classes.join(' ')}">${esc(line)}</p>`);
+      hasContent = true;
+    });
+
+    return out.join('');
+  }
+
   function correctLetters(q) {
     return q.answerLetters || [];
   }
@@ -326,7 +360,7 @@
         answerParts.push(`<div class="explanation-block">
           <h3>Explanation</h3>
           ${explanationImages}
-          <div class="explanation-text">${esc(explanationText)}</div>
+          <div class="explanation-text formatted-text">${formatText(explanationText)}</div>
           <div class="explanation-note">Explanation taken from the CertyIQ DP-700 PDF.</div>
         </div>`);
       } else {
@@ -347,7 +381,7 @@
         </div>
 
         <div class="prompt-wrap">
-          <div class="${promptClass}">${esc(q.prompt)}</div>
+          <div class="${promptClass} formatted-text">${formatText(q.prompt)}</div>
           ${expandBtn}
         </div>
 

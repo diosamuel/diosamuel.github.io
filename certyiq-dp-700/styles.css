@@ -228,7 +228,6 @@ button { font: inherit; }
   font-size: 0.98rem;
   line-height: 1.68;
   color: #dbe7f3;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .prompt.clamped { max-height: 260px; overflow: hidden; }
@@ -371,10 +370,33 @@ button { font: inherit; }
   font-size: 0.92rem;
   line-height: 1.72;
   color: #c6d6e6;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .explanation-text:empty { display: none; }
+
+.formatted-text .text-line {
+  margin: 0 0 0.62em;
+}
+.formatted-text .text-line:last-child { margin-bottom: 0; }
+.formatted-text .text-heading {
+  margin: 1.05em 0 0.35em;
+  color: #f0f6fc;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+.formatted-text .text-heading:first-child { margin-top: 0; }
+.formatted-text .text-answer {
+  margin-bottom: 0.75em;
+  color: var(--green);
+  font-weight: 700;
+}
+.formatted-text .text-bullet {
+  margin: 0.28em 0 0.42em 0.55em;
+  padding-left: 1.05em;
+  text-indent: -1.05em;
+}
+.explanation-text .text-heading { color: #dbe7f3; }
+.explanation-text .text-answer { color: var(--green); }
 .explanation-note { margin-top: 12px; font-size: 0.72rem; color: var(--muted); font-style: italic; }
 
 .q-footer {
