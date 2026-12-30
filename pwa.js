@@ -3,9 +3,17 @@
   var base = script ? new URL('./', script.src) : new URL('./', location.href);
 
   if ('serviceWorker' in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    var refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
     window.addEventListener('load', function () {
       navigator.serviceWorker
         .register(new URL('sw.js', base), { scope: base.href })
+        .then(function (reg) { if (reg && reg.update) reg.update(); })
         .catch(function (err) { console.warn('SW failed:', err); });
     });
   }

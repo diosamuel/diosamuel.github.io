@@ -1,4 +1,4 @@
-const CACHE = 'diosamuel-v2';
+const CACHE = 'diosamuel-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,11 @@ const ASSETS = [
   './dp-700-mockup/glossary.html',
   './dp-700-mockup/glossary.js',
   './dp-700-mockup/questions.js',
+
+  './certyiq-dp-700/index.html',
+  './certyiq-dp-700/app.js',
+  './certyiq-dp-700/data.js',
+  './certyiq-dp-700/styles.css',
 
   './aws-ccp-mockup/index.html',
   './aws-ccp-mockup/cheatsheet.html',
@@ -48,8 +53,8 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Cache-first for same-origin GET requests, refreshing the cache in the
-// background when online so updates are picked up on the next visit.
+// Network-first for pages, scripts and styles so deployed updates are picked up
+// immediately. Static assets use cache-first with a background refresh.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -59,8 +64,27 @@ self.addEventListener('fetch', (e) => {
 
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(req);
+    const networkFirst = req.mode === 'navigate' || /\.(html|js|css|json)$/.test(url.pathname);
 
+    if (networkFirst) {
+      try {
+        const res = await fetch(req);
+        if (res && res.ok && res.type === 'basic') {
+          cache.put(req, res.clone()).catch(() => {});
+        }
+        return res;
+      } catch (err) {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        if (req.mode === 'navigate') {
+          const fallback = await cache.match('./index.html');
+          if (fallback) return fallback;
+        }
+        return Response.error();
+      }
+    }
+
+    const cached = await cache.match(req);
     const network = fetch(req).then((res) => {
       if (res && res.ok && res.type === 'basic') {
         cache.put(req, res.clone()).catch(() => {});
